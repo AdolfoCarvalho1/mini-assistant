@@ -1,0 +1,24 @@
+{
+  "name": "Jarvis Mini-Assistant",
+  "short_name": "Jarvis",
+  "description": "IA Pessoal Minimalista e Poderosa",
+  "start_url": "/atelier",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#5effe3",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

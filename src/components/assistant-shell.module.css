@@ -1,0 +1,866 @@
+.shell {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(286px, 320px);
+  gap: clamp(12px, 1.4vw, 18px);
+  height: 100dvh;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: clamp(12px, 1.6vw, 20px);
+  overflow: hidden;
+}
+
+.leftRail,
+.workspace,
+.rightRail {
+  min-height: 0;
+}
+
+.leftRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuToggle,
+.railMark {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.menuToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.menuToggle:hover,
+.menuToggle[aria-expanded='true'] {
+  transform: translateY(-1px);
+  border-color: var(--accent-strong);
+  background: var(--panel-alt);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+.menuGlyph {
+  display: grid;
+  gap: 4px;
+}
+
+.menuGlyph span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-strong);
+}
+
+.menuLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.railMark {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top right, rgba(0, 242, 255, 0.1), transparent 38%),
+    var(--panel-alt);
+  border: 1px solid var(--stroke);
+}
+
+.railMark span {
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.workspaceHeader,
+.panel,
+.transcript,
+.composer,
+.shutdownCard,
+.drawer,
+.drawerIntro,
+.drawerContentPanel {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.workspaceHeader,
+.panel,
+.composer,
+.shutdownCard,
+.drawer,
+.drawerIntro,
+.drawerContentPanel {
+  border-radius: 22px;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  color: var(--accent-strong);
+}
+
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  overflow: hidden;
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.workspaceHeader h2,
+.drawerTitle,
+.heroState h3,
+.shutdownCard h3,
+.drawerContentHeader h4 {
+  margin: 0;
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.workspaceHeader h2 {
+  font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+}
+
+.supportCopy,
+.composerHint,
+.emptyCopy,
+.miniCard p,
+.featureCard p,
+.taskCard p,
+.bubbleContent,
+.shutdownCard p,
+.drawerCopy,
+.sessionItem span,
+.sessionItemActive span,
+.drawerContentHeader p,
+.drawerIntro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.supportCopy {
+  max-width: 48ch;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.utilityButton,
+.dangerButton,
+.ghostButton,
+.primaryButton,
+.secondaryButton,
+.drawerClose,
+.sessionItem,
+.sessionItemActive,
+.taskCard,
+.chip,
+.heroAction,
+.drawerTab,
+.drawerTabActive {
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.utilityButton,
+.dangerButton,
+.ghostButton,
+.drawerClose {
+  padding: 10px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.utilityButton {
+  border: 1px solid var(--stroke);
+  background: var(--panel-alt);
+  color: var(--text);
+}
+
+.dangerButton,
+.ghostButton,
+.drawerClose {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+.utilityButton:hover,
+.dangerButton:hover,
+.ghostButton:hover,
+.primaryButton:hover,
+.secondaryButton:hover,
+.drawerClose:hover,
+.sessionItem:hover,
+.sessionItemActive:hover,
+.taskCard:hover,
+.chip:hover,
+.heroAction:hover,
+.drawerTab:hover,
+.drawerTabActive:hover {
+  transform: translateY(-1px);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--panel-strong);
+  border: 1px solid var(--stroke);
+  font-size: 0.78rem;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent-strong);
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+}
+
+.statusPill[data-state='idle'] .statusDot {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(19, 73, 236, 0.6);
+}
+
+.statusPill[data-state='error'] .statusDot {
+  background: #ff6b81;
+  box-shadow: 0 0 0 6px rgba(255, 107, 129, 0.15);
+}
+
+.chatStage {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.transcript {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 28px;
+  background: var(--panel-strong);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(12px);
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+}
+
+.heroState {
+  margin: auto 0;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--accent-soft);
+  background: var(--panel-alt);
+  backdrop-filter: blur(12px);
+}
+
+.heroState h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.heroActions,
+.brandPills,
+.drawerTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.heroAction,
+.chip,
+.sessionItem,
+.sessionItemActive,
+.taskCard,
+.featureCard,
+.miniCard,
+.drawerTab,
+.drawerTabActive,
+.brandPill {
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: var(--panel-strong);
+  color: var(--text);
+  transition: all 160ms ease;
+}
+
+.heroAction,
+.chip,
+.sessionItem,
+.sessionItemActive,
+.taskCard {
+  padding: 13px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brandPill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+}
+
+.assistantBubble,
+.userBubble {
+  max-width: min(84%, 720px);
+  padding: 15px 18px;
+  border-radius: 22px;
+}
+
+.assistantBubble {
+  align-self: flex-start;
+  background: var(--panel-alt);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+}
+
+.userBubble {
+  align-self: flex-end;
+  background: rgba(19, 73, 236, 0.15);
+  border: 1px solid rgba(19, 73, 236, 0.4);
+  color: #f1f5f9;
+}
+
+.userBubble .bubbleContent,
+.userBubble .bubbleRole {
+  color: #e2e8f0;
+}
+
+.bubbleRole {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bubbleContent {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.composer {
+  padding: 14px 16px;
+}
+
+.composerTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.composerBadge,
+.sectionHeader span,
+.miniCard small,
+.drawerContentHeader span,
+.drawerTab,
+.drawerTabActive,
+.taskCard span {
+  font-size: 0.78rem;
+}
+
+.composerBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(94, 255, 227, 0.12);
+  color: var(--accent-strong);
+}
+
+.input,
+.smallInput {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 13px 15px;
+  background: rgba(10, 17, 31, 0.82);
+  color: var(--text);
+  resize: vertical;
+}
+
+.input {
+  min-height: 96px;
+  max-height: 164px;
+}
+
+.smallInput {
+  min-height: 46px;
+}
+
+.input::placeholder,
+.smallInput::placeholder {
+  color: rgba(150, 163, 191, 0.8);
+}
+
+.input:focus,
+.smallInput:focus {
+  outline: 2px solid var(--stroke);
+  border-color: var(--accent-strong);
+}
+
+.composerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.primaryButton,
+.secondaryButton {
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.utilityButton:disabled,
+.dangerButton:disabled,
+.ghostButton:disabled,
+.taskCard:disabled,
+.drawerClose:disabled,
+.drawerTab:disabled,
+.drawerTabActive:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primaryButton {
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(19, 73, 236, 0.4);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondaryButton {
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.rightRail {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.panel {
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.notesPanel,
+.tasksPanel {
+  min-height: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionHeader h2,
+.featureCard strong,
+.taskCard strong,
+.miniCard strong {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stack,
+.drawerStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listScroll,
+.drawerContentScroll {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.listScroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taskCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.taskCard span,
+.drawerContentHeader span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(94, 255, 227, 0.12);
+  color: var(--accent-strong);
+}
+
+.taskCard span[data-done='true'] {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--muted);
+}
+
+.featureCard,
+.miniCard {
+  padding: 13px;
+}
+
+.drawerBackdrop,
+.drawerBackdropVisible {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  transition: opacity 180ms ease;
+}
+
+.drawerBackdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawerBackdropVisible {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(5, 7, 10, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.drawer {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: min(420px, calc(100vw - 32px));
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  overflow: hidden;
+  transform: translateX(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 190ms ease, opacity 190ms ease;
+}
+
+.drawerOpen {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawerTitle {
+  font-size: 1.85rem;
+}
+
+.drawerIntro {
+  padding: 16px;
+}
+
+.drawerIntro strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.drawerTabs {
+  gap: 6px;
+}
+
+.drawerTab,
+.drawerTabActive {
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.drawerTabActive,
+.sessionItemActive {
+  border-color: var(--accent-strong);
+  background: var(--panel-strong);
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.1);
+}
+
+.drawerContentPanel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  padding: 14px;
+}
+
+.drawerContentHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.drawerContentHeader p {
+  margin-top: 6px;
+}
+
+.sessionItem strong,
+.sessionItemActive strong {
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.cornerGlow {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--highlight);
+  box-shadow: 0 0 0 16px rgba(255, 140, 102, 0.1);
+}
+
+.shutdownOverlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 6, 18, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.shutdownCard {
+  width: min(520px, 100%);
+  padding: 28px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+
+.audioControls {
+  display: flex;
+  gap: 8px;
+}
+
+.micButton,
+.speakerButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(17, 26, 48, 0.72);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.micButton[data-active='true'] {
+  border-color: #ff3366;
+  background: rgba(255, 51, 102, 0.12);
+  color: #ff3366 !important;
+  animation: pulseMic 1.4s ease infinite;
+}
+
+.speakerButton[data-active='true'] {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.stopButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 107, 129, 0.16);
+  background: rgba(255, 107, 129, 0.08);
+  color: #ff6b81;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.stopButton:hover {
+  transform: scale(1.05);
+  background: rgba(255, 107, 129, 0.12);
+}
+
+@keyframes pulseMic {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 51, 102, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+}
+
+.transcript,
+.listScroll,
+.drawerContentScroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(19, 73, 236, 0.4) transparent;
+}
+
+@media (max-width: 1380px), (max-aspect-ratio: 4/3) {
+  .shell {
+    grid-template-columns: 72px minmax(0, 1fr) minmax(260px, 292px);
+    max-width: 1320px;
+  }
+
+  .chatStage {
+    width: min(100%, 860px);
+  }
+}
+
+@media (max-width: 1120px) {
+  .shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .rightRail {
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .workspace {
+    min-height: 72vh;
+  }
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .leftRail {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .workspace,
+  .rightRail {
+    min-height: auto;
+  }
+
+  .chatStage {
+    width: 100%;
+  }
+
+  .transcript {
+    min-height: 360px;
+    max-height: 56vh;
+  }
+
+  .rightRail {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .workspaceHeader,
+  .composerFooter,
+  .headerActions,
+  .composerTopline,
+  .drawerHeader,
+  .drawerContentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .assistantBubble,
+  .userBubble {
+    max-width: 100%;
+  }
+
+  .utilityButton,
+  .dangerButton,
+  .ghostButton,
+  .primaryButton,
+  .secondaryButton,
+  .drawerClose {
+    width: 100%;
+    justify-content: center;
+  }
+}

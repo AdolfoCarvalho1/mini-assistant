@@ -1,0 +1,31 @@
+# Editor / Next.js
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma generated
+/src/generated/prisma
+
+# Data
+data/*.db
+data/*.json
+data/*.log
+
+# Python
+python-engine/venv/
+python-engine/__pycache__/
+python-engine/model/
+*.pyc
+
+# Debug / Temporary
+debug_*.html
+debug_*.png
+.DS_Store

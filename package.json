@@ -1,0 +1,32 @@
+{
+  "name": "mini-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3217",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3217",
+    "lint": "eslint .",
+    "check": "powershell -ExecutionPolicy Bypass -File ./scripts/check-local.ps1",
+    "local": "powershell -ExecutionPolicy Bypass -File ./scripts/start-local.ps1",
+    "atelier": "powershell -ExecutionPolicy Bypass -File ./scripts/start-local.ps1",
+    "close": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-local.ps1",
+    "fechar": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-local.ps1"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "next": "latest",
+    "prisma": "^6.19.2",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "typescript": "latest"
+  }
+}

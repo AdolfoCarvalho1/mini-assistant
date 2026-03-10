@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+ollama
+pydantic
+python-dotenv
+sqlalchemy
+aiosqlite
+playwright
+beautifulsoup4
+pyttsx3
+vosk
+sounddevice
+numpy
+requests

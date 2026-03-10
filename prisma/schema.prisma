@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id            String @id @default(cuid())
+  displayName   String
+  assistantName String
+  tone          String
+  preferences   String // JSON stringified array
+}
+
+model Session {
+  id        String    @id
+  title     String
+  createdAt String
+  updatedAt String
+  recap     String
+  messages  Message[]
+}
+
+model Message {
+  id        String  @id
+  role      String
+  content   String
+  createdAt String
+  sessionId String
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model Note {
+  id        String @id
+  content   String
+  kind      String
+  createdAt String
+}
+
+model Task {
+  id        String  @id
+  title     String
+  status    String
+  dueAt     String?
+  source    String
+  createdAt String
+  updatedAt String
+}
+
+model Automation {
+  id          String  @id
+  label       String
+  description String
+  status      String
+  cadence     String
+  lastRunAt   String?
+}

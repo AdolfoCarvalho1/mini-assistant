@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --bg: #05070a;
+  --bg-deep: #020305;
+  --panel: rgba(19, 73, 236, 0.03);
+  --panel-alt: rgba(19, 73, 236, 0.05);
+  --panel-strong: rgba(19, 73, 236, 0.08);
+  --stroke: rgba(19, 73, 236, 0.1);
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --muted: #64748b;
+  --accent: #1349ec;
+  --accent-strong: #00f2ff;
+  --accent-soft: rgba(0, 242, 255, 0.14);
+  --highlight: #1349ec;
+  --shadow: 0 0 20px rgba(19, 73, 236, 0.1);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, transparent 50%, rgba(19, 73, 236, 0.02) 51%),
+    radial-gradient(circle at top left, rgba(0, 242, 255, 0.05), transparent 30%),
+    radial-gradient(circle at top right, rgba(19, 73, 236, 0.08), transparent 25%),
+    linear-gradient(160deg, #05070a 0%, #030406 50%, #05070a 100%);
+  background-size: 100% 4px, 100% 100%, 100% 100%, 100% 100%;
+  font-family: 'Space Grotesk', 'Avenir Next', 'Segoe UI', Verdana, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
+
+@media (max-width: 1120px) {
+  body {
+    overflow: auto;
+  }
+}

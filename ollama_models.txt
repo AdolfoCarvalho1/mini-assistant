@@ -1,0 +1,4 @@
+NAME                 ID              SIZE      MODIFIED     
+gemma3:4b            a2af6cc3eb7f    3.3 GB    2 weeks ago     
+llama3.2:latest      a80c4f17acd5    2.0 GB    2 weeks ago     
+dolphin-llama3:8b    613f068e29f8    4.7 GB    5 months ago    
